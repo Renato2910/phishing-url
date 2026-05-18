@@ -1,0 +1,10 @@
+pandas
+numpy
+scikit-learn
+datasets
+pyarrow
+requests
+python-dotenv
+streamlit
+joblib
+matplotlib
