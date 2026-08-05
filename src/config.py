@@ -25,5 +25,16 @@ PHISHTANK_CLEAN_PATH = PROCESSED_DATA_DIR / "phishtank_clean.csv"
 
 MASTER_DATASET_PATH = PROCESSED_DATA_DIR / "master_dataset.csv"
 
+# Splits experimentais
+SPLITS_DATA_DIR = PROCESSED_DATA_DIR / "splits"
+TRAIN_DATA_PATH = SPLITS_DATA_DIR / "train.csv"
+VALIDATION_DATA_PATH = SPLITS_DATA_DIR / "validation.csv"
+TEST_DATA_PATH = SPLITS_DATA_DIR / "test.csv"
+EXTERNAL_DATA_PATH = SPLITS_DATA_DIR / "external_legitphish.csv"
+TEMPORAL_DATA_PATH = SPLITS_DATA_DIR / "temporal_phishtank.csv"
+
+# Relatorios de validacao
+SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
+
 # Semente para reprodutibilidade
 RANDOM_STATE = 42
