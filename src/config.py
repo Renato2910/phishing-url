@@ -55,6 +55,23 @@ TEMPORAL_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "temporal_phishtank_tfi
 VECTORIZERS_DIR = MODELS_DIR / "vectorizers"
 TFIDF_VECTORIZER_PATH = VECTORIZERS_DIR / "tfidf_char_3_5.joblib"
 
+# Modelos baseline
+BASELINE_MODELS_DIR = MODELS_DIR / "baselines"
+LOGREG_LEXICAL_MODEL_PATH = BASELINE_MODELS_DIR / "logreg_lexical_baseline.joblib"
+LOGREG_TFIDF_MODEL_PATH = BASELINE_MODELS_DIR / "logreg_tfidf_baseline.joblib"
+
+# Resultados experimentais
+METRICS_REPORTS_DIR = REPORTS_DIR / "metrics"
+EXPERIMENT_METRICS_DIR = METRICS_REPORTS_DIR / "experiments"
+MODEL_RESULTS_PATH = METRICS_REPORTS_DIR / "model_results.csv"
+PREDICTIONS_REPORTS_DIR = REPORTS_DIR / "predictions"
+LOGREG_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
+    PREDICTIONS_REPORTS_DIR / "logreg_lexical_baseline_validation.csv"
+)
+LOGREG_TFIDF_VALIDATION_PREDICTIONS_PATH = (
+    PREDICTIONS_REPORTS_DIR / "logreg_tfidf_baseline_validation.csv"
+)
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
