@@ -35,6 +35,7 @@ from src.evaluation import DEFAULT_THRESHOLD, metrics_row, score_and_evaluate
 from src.lexical_features import LEXICAL_FEATURE_NAMES
 from src.results_registry import (
     artifact_sha256,
+    backfill_score_type_in_experiment_jsons,
     save_experiment_json,
     save_predictions,
     update_model_results,
@@ -196,6 +197,7 @@ def _fit_evaluate_and_save(
         train_split="train",
         evaluation_split="validation",
         threshold=DEFAULT_THRESHOLD,
+        score_type="probability",
         random_state=RANDOM_STATE,
         train_rows=int(len(y_train)),
         evaluation_rows=int(len(y_validation)),
@@ -221,6 +223,7 @@ def _fit_evaluate_and_save(
             "evaluation_rows": int(len(y_validation)),
         },
         "threshold": DEFAULT_THRESHOLD,
+        "score_type": "probability",
         "positive_label": 1,
         "metrics": evaluation_result.metrics,
         "confusion_matrix": evaluation_result.confusion_matrix,
@@ -250,6 +253,7 @@ def _fit_evaluate_and_save(
     }
 
     save_experiment_json(experiment_id, payload)
+    backfill_score_type_in_experiment_jsons()
     update_model_results(result_row)
     return payload
 

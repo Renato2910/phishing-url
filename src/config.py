@@ -59,6 +59,10 @@ TFIDF_VECTORIZER_PATH = VECTORIZERS_DIR / "tfidf_char_3_5.joblib"
 BASELINE_MODELS_DIR = MODELS_DIR / "baselines"
 LOGREG_LEXICAL_MODEL_PATH = BASELINE_MODELS_DIR / "logreg_lexical_baseline.joblib"
 LOGREG_TFIDF_MODEL_PATH = BASELINE_MODELS_DIR / "logreg_tfidf_baseline.joblib"
+LINEAR_SVM_LEXICAL_MODEL_PATH = (
+    BASELINE_MODELS_DIR / "linear_svm_lexical_baseline.joblib"
+)
+LINEAR_SVM_TFIDF_MODEL_PATH = BASELINE_MODELS_DIR / "linear_svm_tfidf_baseline.joblib"
 
 # Resultados experimentais
 METRICS_REPORTS_DIR = REPORTS_DIR / "metrics"
@@ -70,6 +74,12 @@ LOGREG_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
 )
 LOGREG_TFIDF_VALIDATION_PREDICTIONS_PATH = (
     PREDICTIONS_REPORTS_DIR / "logreg_tfidf_baseline_validation.csv"
+)
+LINEAR_SVM_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
+    PREDICTIONS_REPORTS_DIR / "linear_svm_lexical_baseline_validation.csv"
+)
+LINEAR_SVM_TFIDF_VALIDATION_PREDICTIONS_PATH = (
+    PREDICTIONS_REPORTS_DIR / "linear_svm_tfidf_baseline_validation.csv"
 )
 
 # Relatorios de validacao

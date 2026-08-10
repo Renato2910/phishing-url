@@ -61,6 +61,20 @@ def test_score_and_evaluate_measures_inference_and_thresholds_scores():
     assert result.inference_time_seconds >= 0
 
 
+def test_score_and_evaluate_supports_linear_svm_decision_threshold():
+    y_true = np.array([0, 0, 1, 1])
+
+    result = score_and_evaluate(
+        y_true=y_true,
+        score_function=lambda: np.array([-1.5, 0.2, -0.1, 2.0]),
+        threshold=0.0,
+    )
+
+    assert result.predictions.tolist() == [0, 1, 0, 1]
+    assert result.confusion_matrix == {"tn": 1, "fp": 1, "fn": 1, "tp": 1}
+    assert result.metrics["average_precision"] > 0
+
+
 def test_small_logistic_regression_training_produces_phishing_scores():
     X_train = np.array([[0, 0], [0, 1], [2, 2], [3, 2]])
     y_train = np.array([0, 0, 1, 1])

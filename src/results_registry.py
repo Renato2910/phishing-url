@@ -21,6 +21,7 @@ MODEL_RESULTS_COLUMNS = [
     "train_split",
     "evaluation_split",
     "threshold",
+    "score_type",
     "random_state",
     "train_rows",
     "evaluation_rows",
@@ -44,6 +45,17 @@ MODEL_RESULTS_COLUMNS = [
 ]
 
 
+DEFAULT_SCORE_TYPES_BY_MODEL = {
+    "LogisticRegression": "probability",
+    "LinearSVC": "decision_function",
+}
+
+DEFAULT_SCORE_TYPES_BY_EXPERIMENT_PREFIX = {
+    "logreg_": "probability",
+    "linear_svm_": "decision_function",
+}
+
+
 def artifact_sha256(path: Path) -> str:
     digest = hashlib.sha256()
     with open(path, "rb") as file:
@@ -60,6 +72,29 @@ def save_experiment_json(experiment_id: str, payload: dict[str, Any]) -> Path:
     return output_path
 
 
+def backfill_score_type_in_experiment_jsons() -> None:
+    if not EXPERIMENT_METRICS_DIR.exists():
+        return
+
+    for json_path in EXPERIMENT_METRICS_DIR.glob("*.json"):
+        with open(json_path, "r", encoding="utf-8") as file:
+            payload = json.load(file)
+
+        if payload.get("score_type"):
+            continue
+
+        score_type = _infer_score_type(
+            experiment_id=payload.get("experiment_id", json_path.stem),
+            model=payload.get("model"),
+        )
+        if score_type is None:
+            continue
+
+        payload["score_type"] = score_type
+        with open(json_path, "w", encoding="utf-8") as file:
+            json.dump(payload, file, indent=4, ensure_ascii=False)
+
+
 def update_model_results(row: dict[str, Any]) -> None:
     MODEL_RESULTS_PATH.parent.mkdir(parents=True, exist_ok=True)
     new_row = {column: row.get(column) for column in MODEL_RESULTS_COLUMNS}
@@ -72,6 +107,8 @@ def update_model_results(row: dict[str, Any]) -> None:
     if "experiment_id" not in results_df.columns:
         results_df = pd.DataFrame(columns=MODEL_RESULTS_COLUMNS)
 
+    results_df = _normalize_model_results_columns(results_df)
+
     results_df = results_df[results_df["experiment_id"] != row["experiment_id"]]
     new_row_df = pd.DataFrame([new_row], columns=MODEL_RESULTS_COLUMNS)
     if results_df.empty:
@@ -80,6 +117,40 @@ def update_model_results(row: dict[str, Any]) -> None:
         results_df = pd.concat([results_df, new_row_df], ignore_index=True)
     results_df = results_df[MODEL_RESULTS_COLUMNS]
     results_df.to_csv(MODEL_RESULTS_PATH, index=False)
+
+
+def _normalize_model_results_columns(results_df: pd.DataFrame) -> pd.DataFrame:
+    normalized_df = results_df.copy()
+
+    if "score_type" not in normalized_df.columns:
+        normalized_df["score_type"] = pd.NA
+
+    for column in MODEL_RESULTS_COLUMNS:
+        if column not in normalized_df.columns:
+            normalized_df[column] = pd.NA
+
+    missing_score_type = normalized_df["score_type"].isna() | (
+        normalized_df["score_type"].astype(str).str.strip() == ""
+    )
+    for index, result_row in normalized_df[missing_score_type].iterrows():
+        normalized_df.at[index, "score_type"] = _infer_score_type(
+            experiment_id=str(result_row.get("experiment_id", "")),
+            model=result_row.get("model"),
+        )
+
+    return normalized_df[MODEL_RESULTS_COLUMNS]
+
+
+def _infer_score_type(experiment_id: str, model: Any) -> str | None:
+    model_score_type = DEFAULT_SCORE_TYPES_BY_MODEL.get(str(model))
+    if model_score_type is not None:
+        return model_score_type
+
+    for prefix, score_type in DEFAULT_SCORE_TYPES_BY_EXPERIMENT_PREFIX.items():
+        if experiment_id.startswith(prefix):
+            return score_type
+
+    return None
 
 
 def save_predictions(
