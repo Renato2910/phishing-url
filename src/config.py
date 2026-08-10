@@ -11,6 +11,7 @@ ROBUST_DATA_DIR = DATA_DIR / "robust"
 
 REPORTS_DIR = PROJECT_ROOT / "reports"
 DATA_REPORTS_DIR = REPORTS_DIR / "data"
+MODELS_DIR = PROJECT_ROOT / "models"
 
 # Datasets brutos
 PHRESHPHISH_RAW_DIR = RAW_DATA_DIR / "phreshphish"
@@ -42,9 +43,22 @@ TEST_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "test_lexical.csv"
 EXTERNAL_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "external_legitphish_lexical.csv"
 TEMPORAL_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "temporal_phishtank_lexical.csv"
 
+# TF-IDF com n-grams de caracteres
+TFIDF_FEATURES_DATA_DIR = FEATURES_DATA_DIR / "tfidf"
+TRAIN_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "train_tfidf.npz"
+VALIDATION_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "validation_tfidf.npz"
+TEST_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "test_tfidf.npz"
+EXTERNAL_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "external_legitphish_tfidf.npz"
+TEMPORAL_TFIDF_FEATURES_PATH = TFIDF_FEATURES_DATA_DIR / "temporal_phishtank_tfidf.npz"
+
+# Artefatos de vetorizacao
+VECTORIZERS_DIR = MODELS_DIR / "vectorizers"
+TFIDF_VECTORIZER_PATH = VECTORIZERS_DIR / "tfidf_char_3_5.joblib"
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
+TFIDF_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "tfidf_validation.json"
 
 # Semente para reprodutibilidade
 RANDOM_STATE = 42
