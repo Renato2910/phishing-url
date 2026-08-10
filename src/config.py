@@ -33,8 +33,18 @@ TEST_DATA_PATH = SPLITS_DATA_DIR / "test.csv"
 EXTERNAL_DATA_PATH = SPLITS_DATA_DIR / "external_legitphish.csv"
 TEMPORAL_DATA_PATH = SPLITS_DATA_DIR / "temporal_phishtank.csv"
 
+# Features lexicais
+FEATURES_DATA_DIR = PROCESSED_DATA_DIR / "features"
+LEXICAL_FEATURES_DATA_DIR = FEATURES_DATA_DIR / "lexical"
+TRAIN_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "train_lexical.csv"
+VALIDATION_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "validation_lexical.csv"
+TEST_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "test_lexical.csv"
+EXTERNAL_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "external_legitphish_lexical.csv"
+TEMPORAL_LEXICAL_FEATURES_PATH = LEXICAL_FEATURES_DATA_DIR / "temporal_phishtank_lexical.csv"
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
+LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
 
 # Semente para reprodutibilidade
 RANDOM_STATE = 42

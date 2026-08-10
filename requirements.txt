@@ -5,6 +5,6 @@ datasets
 pyarrow
 requests
 python-dotenv
-streamlit
 joblib
 matplotlib
+pytest
