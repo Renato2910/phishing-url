@@ -48,11 +48,13 @@ MODEL_RESULTS_COLUMNS = [
 DEFAULT_SCORE_TYPES_BY_MODEL = {
     "LogisticRegression": "probability",
     "LinearSVC": "decision_function",
+    "RandomForestClassifier": "probability",
 }
 
 DEFAULT_SCORE_TYPES_BY_EXPERIMENT_PREFIX = {
     "logreg_": "probability",
     "linear_svm_": "decision_function",
+    "random_forest_": "probability",
 }
 
 

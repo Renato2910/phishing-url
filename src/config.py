@@ -63,6 +63,9 @@ LINEAR_SVM_LEXICAL_MODEL_PATH = (
     BASELINE_MODELS_DIR / "linear_svm_lexical_baseline.joblib"
 )
 LINEAR_SVM_TFIDF_MODEL_PATH = BASELINE_MODELS_DIR / "linear_svm_tfidf_baseline.joblib"
+RANDOM_FOREST_LEXICAL_MODEL_PATH = (
+    BASELINE_MODELS_DIR / "random_forest_lexical_baseline.joblib"
+)
 
 # Resultados experimentais
 METRICS_REPORTS_DIR = REPORTS_DIR / "metrics"
@@ -80,6 +83,13 @@ LINEAR_SVM_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
 )
 LINEAR_SVM_TFIDF_VALIDATION_PREDICTIONS_PATH = (
     PREDICTIONS_REPORTS_DIR / "linear_svm_tfidf_baseline_validation.csv"
+)
+RANDOM_FOREST_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
+    PREDICTIONS_REPORTS_DIR / "random_forest_lexical_baseline_validation.csv"
+)
+FEATURE_IMPORTANCE_REPORTS_DIR = METRICS_REPORTS_DIR / "feature_importance"
+RANDOM_FOREST_LEXICAL_FEATURE_IMPORTANCE_PATH = (
+    FEATURE_IMPORTANCE_REPORTS_DIR / "random_forest_lexical_baseline.csv"
 )
 
 # Relatorios de validacao
