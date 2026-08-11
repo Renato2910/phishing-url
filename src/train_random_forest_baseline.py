@@ -136,6 +136,7 @@ def _fit_evaluate_and_save(
         train_split="train",
         evaluation_split="validation",
         threshold=DEFAULT_THRESHOLD,
+        threshold_operator=">=",
         score_type=SCORE_TYPE,
         random_state=RANDOM_STATE,
         train_rows=int(len(y_train)),
@@ -156,6 +157,7 @@ def _fit_evaluate_and_save(
         "representation": "lexical",
         "score_type": SCORE_TYPE,
         "threshold": DEFAULT_THRESHOLD,
+        "threshold_operator": ">=",
         "configuration": RANDOM_FOREST_CONFIG,
         "dataset": {
             "train_split": "train",

@@ -21,6 +21,7 @@ MODEL_RESULTS_COLUMNS = [
     "train_split",
     "evaluation_split",
     "threshold",
+    "threshold_operator",
     "score_type",
     "random_state",
     "train_rows",
@@ -49,13 +50,17 @@ DEFAULT_SCORE_TYPES_BY_MODEL = {
     "LogisticRegression": "probability",
     "LinearSVC": "decision_function",
     "RandomForestClassifier": "probability",
+    "XGBClassifier": "probability",
 }
 
 DEFAULT_SCORE_TYPES_BY_EXPERIMENT_PREFIX = {
     "logreg_": "probability",
     "linear_svm_": "decision_function",
     "random_forest_": "probability",
+    "xgboost_": "probability",
 }
+
+DEFAULT_THRESHOLD_OPERATOR = ">="
 
 
 def artifact_sha256(path: Path) -> str:
@@ -82,19 +87,23 @@ def backfill_score_type_in_experiment_jsons() -> None:
         with open(json_path, "r", encoding="utf-8") as file:
             payload = json.load(file)
 
-        if payload.get("score_type"):
-            continue
+        updated = False
+        if not payload.get("score_type"):
+            score_type = _infer_score_type(
+                experiment_id=payload.get("experiment_id", json_path.stem),
+                model=payload.get("model"),
+            )
+            if score_type is not None:
+                payload["score_type"] = score_type
+                updated = True
 
-        score_type = _infer_score_type(
-            experiment_id=payload.get("experiment_id", json_path.stem),
-            model=payload.get("model"),
-        )
-        if score_type is None:
-            continue
+        if not payload.get("threshold_operator"):
+            payload["threshold_operator"] = DEFAULT_THRESHOLD_OPERATOR
+            updated = True
 
-        payload["score_type"] = score_type
-        with open(json_path, "w", encoding="utf-8") as file:
-            json.dump(payload, file, indent=4, ensure_ascii=False)
+        if updated:
+            with open(json_path, "w", encoding="utf-8") as file:
+                json.dump(payload, file, indent=4, ensure_ascii=False)
 
 
 def update_model_results(row: dict[str, Any]) -> None:
@@ -126,6 +135,8 @@ def _normalize_model_results_columns(results_df: pd.DataFrame) -> pd.DataFrame:
 
     if "score_type" not in normalized_df.columns:
         normalized_df["score_type"] = pd.NA
+    if "threshold_operator" not in normalized_df.columns:
+        normalized_df["threshold_operator"] = pd.NA
 
     for column in MODEL_RESULTS_COLUMNS:
         if column not in normalized_df.columns:
@@ -139,6 +150,14 @@ def _normalize_model_results_columns(results_df: pd.DataFrame) -> pd.DataFrame:
             experiment_id=str(result_row.get("experiment_id", "")),
             model=result_row.get("model"),
         )
+
+    missing_threshold_operator = normalized_df["threshold_operator"].isna() | (
+        normalized_df["threshold_operator"].astype(str).str.strip() == ""
+    )
+    normalized_df.loc[
+        missing_threshold_operator,
+        "threshold_operator",
+    ] = DEFAULT_THRESHOLD_OPERATOR
 
     return normalized_df[MODEL_RESULTS_COLUMNS]
 

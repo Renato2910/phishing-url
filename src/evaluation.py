@@ -149,6 +149,7 @@ def metrics_row(
     model_path: str,
     model_fingerprint: str,
     created_at: str,
+    threshold_operator: str = ">=",
 ) -> dict[str, Any]:
     return {
         "experiment_id": experiment_id,
@@ -157,6 +158,7 @@ def metrics_row(
         "train_split": train_split,
         "evaluation_split": evaluation_split,
         "threshold": threshold,
+        "threshold_operator": threshold_operator,
         "score_type": score_type,
         "random_state": random_state,
         "train_rows": train_rows,
