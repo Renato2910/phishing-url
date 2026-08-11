@@ -102,6 +102,13 @@ XGBOOST_LEXICAL_BOOSTER_GAIN_IMPORTANCE_PATH = (
     FEATURE_IMPORTANCE_REPORTS_DIR / "xgboost_lexical_baseline_booster_gain.csv"
 )
 
+# Selecao de thresholds orientada a recall
+THRESHOLD_METRICS_DIR = METRICS_REPORTS_DIR / "thresholds"
+THRESHOLD_CURVES_DIR = THRESHOLD_METRICS_DIR / "curves"
+THRESHOLD_EXPERIMENTS_DIR = THRESHOLD_METRICS_DIR / "experiments"
+THRESHOLD_SELECTION_PATH = THRESHOLD_METRICS_DIR / "threshold_selection.csv"
+THRESHOLD_TUNED_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "threshold_tuned"
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
