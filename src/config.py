@@ -132,6 +132,30 @@ LEXICAL_DISTRIBUTION_SHIFT_PATH = (
 )
 EXTERNAL_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "external"
 
+# Robustez a perturbacoes sinteticas de URL
+ROBUSTNESS_DATA_DIR = PROCESSED_DATA_DIR / "robustness"
+ROBUSTNESS_PERTURBED_DATA_PATH = (
+    ROBUSTNESS_DATA_DIR / "phishing_test_perturbed.csv"
+)
+ROBUSTNESS_LEXICAL_FEATURES_PATH = (
+    ROBUSTNESS_DATA_DIR / "phishing_test_perturbed_lexical.csv"
+)
+ROBUSTNESS_TFIDF_FEATURES_PATH = (
+    ROBUSTNESS_DATA_DIR / "phishing_test_perturbed_tfidf.npz"
+)
+ROBUSTNESS_METRICS_DIR = METRICS_REPORTS_DIR / "robustness"
+ROBUSTNESS_DATASET_MANIFEST_PATH = (
+    ROBUSTNESS_METRICS_DIR / "robustness_dataset_manifest.json"
+)
+ROBUSTNESS_RESULTS_PATH = ROBUSTNESS_METRICS_DIR / "robustness_results.csv"
+URL_LEVEL_ROBUSTNESS_PATH = (
+    ROBUSTNESS_METRICS_DIR / "url_level_robustness.csv"
+)
+MODEL_ROBUSTNESS_SUMMARY_PATH = (
+    ROBUSTNESS_METRICS_DIR / "model_robustness_summary.csv"
+)
+ROBUSTNESS_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "robustness"
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
