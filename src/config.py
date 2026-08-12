@@ -117,6 +117,21 @@ OFFICIAL_TEST_RESULTS_PATH = TEST_METRICS_DIR / "official_test_results.csv"
 VALIDATION_VS_TEST_PATH = TEST_METRICS_DIR / "validation_vs_test.csv"
 TEST_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "test"
 
+# Validacao externa LegitPhish
+EXTERNAL_METRICS_DIR = METRICS_REPORTS_DIR / "external"
+EXTERNAL_EXPERIMENTS_DIR = EXTERNAL_METRICS_DIR / "experiments"
+EXTERNAL_VALIDATION_RESULTS_PATH = (
+    EXTERNAL_METRICS_DIR / "external_validation_results.csv"
+)
+INTERNAL_TEST_VS_EXTERNAL_PATH = (
+    EXTERNAL_METRICS_DIR / "internal_test_vs_external.csv"
+)
+GENERALIZATION_SUMMARY_PATH = EXTERNAL_METRICS_DIR / "generalization_summary.csv"
+LEXICAL_DISTRIBUTION_SHIFT_PATH = (
+    EXTERNAL_METRICS_DIR / "lexical_distribution_shift.csv"
+)
+EXTERNAL_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "external"
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
