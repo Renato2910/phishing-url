@@ -18,6 +18,7 @@ PHRESHPHISH_RAW_DIR = RAW_DATA_DIR / "phreshphish"
 LEGITPHISH_RAW_DIR = RAW_DATA_DIR / "legitphish"
 PHISHTANK_RAW_DIR = RAW_DATA_DIR / "phishtank"
 OPENPHISH_RAW_DIR = RAW_DATA_DIR / "openphish"
+PHISHTANK_SNAPSHOTS_RAW_DIR = PHISHTANK_RAW_DIR / "snapshots"
 
 # Arquivos processados
 PHRESHPHISH_CLEAN_PATH = PROCESSED_DATA_DIR / "phreshphish_clean.csv"
@@ -33,6 +34,19 @@ VALIDATION_DATA_PATH = SPLITS_DATA_DIR / "validation.csv"
 TEST_DATA_PATH = SPLITS_DATA_DIR / "test.csv"
 EXTERNAL_DATA_PATH = SPLITS_DATA_DIR / "external_legitphish.csv"
 TEMPORAL_DATA_PATH = SPLITS_DATA_DIR / "temporal_phishtank.csv"
+
+# Snapshot temporal PhishTank aprovado para avaliacao futura
+TEMPORAL_PROCESSED_DATA_DIR = PROCESSED_DATA_DIR / "temporal"
+PHISHTANK_TEMPORAL_SNAPSHOT_PATH = (
+    TEMPORAL_PROCESSED_DATA_DIR / "phishtank_temporal_snapshot.csv"
+)
+PHISHTANK_TEMPORAL_FINAL_PATH = (
+    TEMPORAL_PROCESSED_DATA_DIR / "phishtank_temporal_final.csv"
+)
+TEMPORAL_SNAPSHOT_MANIFEST_PATH = (
+    DATA_REPORTS_DIR / "temporal_snapshot_manifest.json"
+)
+PHISHTANK_TEMPORAL_SOURCE_URL = "https://data.phishtank.com/data/online-valid.csv"
 
 # Features lexicais
 FEATURES_DATA_DIR = PROCESSED_DATA_DIR / "features"
