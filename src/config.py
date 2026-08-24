@@ -57,6 +57,16 @@ TEMPORAL_RECENT_365D_MONTHLY_DISTRIBUTION_PATH = (
 )
 PHISHTANK_TEMPORAL_SOURCE_URL = "https://data.phishtank.com/data/online-valid.csv"
 
+# Representacoes e avaliacao temporal PhishTank 365d
+TEMPORAL_FEATURES_DATA_DIR = TEMPORAL_PROCESSED_DATA_DIR / "features"
+PHISHTANK_TEMPORAL_RECENT_LEXICAL_FEATURES_PATH = (
+    TEMPORAL_FEATURES_DATA_DIR / "phishtank_temporal_recent_365d_lexical.csv"
+)
+PHISHTANK_TEMPORAL_RECENT_TFIDF_FEATURES_PATH = (
+    TEMPORAL_FEATURES_DATA_DIR / "phishtank_temporal_recent_365d_tfidf.npz"
+)
+TEMPORAL_FEATURES_MANIFEST_PATH = DATA_REPORTS_DIR / "temporal_features_manifest.json"
+
 # Features lexicais
 FEATURES_DATA_DIR = PROCESSED_DATA_DIR / "features"
 LEXICAL_FEATURES_DATA_DIR = FEATURES_DATA_DIR / "lexical"
@@ -96,6 +106,26 @@ METRICS_REPORTS_DIR = REPORTS_DIR / "metrics"
 EXPERIMENT_METRICS_DIR = METRICS_REPORTS_DIR / "experiments"
 MODEL_RESULTS_PATH = METRICS_REPORTS_DIR / "model_results.csv"
 PREDICTIONS_REPORTS_DIR = REPORTS_DIR / "predictions"
+
+# Avaliacao temporal PhishTank recente 365d
+TEMPORAL_METRICS_DIR = METRICS_REPORTS_DIR / "temporal"
+TEMPORAL_EXPERIMENTS_DIR = TEMPORAL_METRICS_DIR / "experiments"
+TEMPORAL_RESULTS_PATH = TEMPORAL_METRICS_DIR / "temporal_results.csv"
+TEMPORAL_MONTHLY_RESULTS_PATH = TEMPORAL_METRICS_DIR / "temporal_monthly_results.csv"
+TEMPORAL_AGE_BUCKET_RESULTS_PATH = (
+    TEMPORAL_METRICS_DIR / "temporal_age_bucket_results.csv"
+)
+TEMPORAL_INTERNAL_TEST_COMPARISON_PATH = (
+    TEMPORAL_METRICS_DIR / "internal_test_vs_temporal.csv"
+)
+TEMPORAL_EXTERNAL_COMPARISON_PATH = (
+    TEMPORAL_METRICS_DIR / "external_vs_temporal_recall.csv"
+)
+TEMPORAL_GENERALIZATION_RECALL_SUMMARY_PATH = (
+    TEMPORAL_METRICS_DIR / "generalization_recall_summary.csv"
+)
+TEMPORAL_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "temporal"
+
 LOGREG_LEXICAL_VALIDATION_PREDICTIONS_PATH = (
     PREDICTIONS_REPORTS_DIR / "logreg_lexical_baseline_validation.csv"
 )
