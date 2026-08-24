@@ -43,8 +43,17 @@ PHISHTANK_TEMPORAL_SNAPSHOT_PATH = (
 PHISHTANK_TEMPORAL_FINAL_PATH = (
     TEMPORAL_PROCESSED_DATA_DIR / "phishtank_temporal_final.csv"
 )
+PHISHTANK_TEMPORAL_RECENT_365D_PATH = (
+    TEMPORAL_PROCESSED_DATA_DIR / "phishtank_temporal_recent_365d.csv"
+)
 TEMPORAL_SNAPSHOT_MANIFEST_PATH = (
     DATA_REPORTS_DIR / "temporal_snapshot_manifest.json"
+)
+TEMPORAL_RECENT_365D_MANIFEST_PATH = (
+    DATA_REPORTS_DIR / "temporal_recent_365d_manifest.json"
+)
+TEMPORAL_RECENT_365D_MONTHLY_DISTRIBUTION_PATH = (
+    DATA_REPORTS_DIR / "temporal_recent_365d_monthly_distribution.csv"
 )
 PHISHTANK_TEMPORAL_SOURCE_URL = "https://data.phishtank.com/data/online-valid.csv"
 
