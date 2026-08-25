@@ -1,0 +1,7 @@
+Modelo,Validation,Test,External,Temporal,Total
+LogisticRegression lexical,Sim,Nao,Sim,Nao,2
+LogisticRegression tfidf,Sim,Nao,Sim,Nao,2
+LinearSVC lexical,Sim,Nao,Sim,Nao,2
+LinearSVC tfidf,Sim,Nao,Nao,Nao,1
+RandomForestClassifier lexical,Sim,Nao,Sim,Nao,2
+XGBClassifier lexical,Sim,Nao,Sim,Nao,2

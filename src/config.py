@@ -209,6 +209,47 @@ MODEL_ROBUSTNESS_SUMMARY_PATH = (
 )
 ROBUSTNESS_PREDICTIONS_DIR = PREDICTIONS_REPORTS_DIR / "robustness"
 
+# Consolidacao final dos resultados experimentais
+CONSOLIDATED_METRICS_DIR = METRICS_REPORTS_DIR / "consolidated"
+CONSOLIDATED_FIGURES_DIR = REPORTS_DIR / "figures" / "consolidated"
+RECALL_GENERALIZATION_SUMMARY_PATH = (
+    CONSOLIDATED_METRICS_DIR / "recall_generalization_summary.csv"
+)
+FALSE_NEGATIVE_SUMMARY_PATH = (
+    CONSOLIDATED_METRICS_DIR / "false_negative_summary.csv"
+)
+RANKING_METRICS_SUMMARY_PATH = (
+    CONSOLIDATED_METRICS_DIR / "ranking_metrics_summary.csv"
+)
+BASELINE_VS_TUNED_SUMMARY_PATH = (
+    CONSOLIDATED_METRICS_DIR / "baseline_vs_tuned_summary.csv"
+)
+RECALL_PRECISION_TRADEOFF_PATH = (
+    CONSOLIDATED_METRICS_DIR / "recall_precision_tradeoff.csv"
+)
+ROBUSTNESS_COMPARISON_PATH = (
+    CONSOLIDATED_METRICS_DIR / "robustness_comparison.csv"
+)
+TEMPORAL_COMPARISON_PATH = (
+    CONSOLIDATED_METRICS_DIR / "temporal_comparison.csv"
+)
+MAIN_EXPERIMENTAL_COMPARISON_PATH = (
+    CONSOLIDATED_METRICS_DIR / "main_experimental_comparison.csv"
+)
+MODEL_PROFILES_PATH = CONSOLIDATED_METRICS_DIR / "model_profiles.csv"
+RECALL_TARGET_SUMMARY_PATH = (
+    CONSOLIDATED_METRICS_DIR / "recall_target_summary.csv"
+)
+REPRESENTATION_COMPARISON_PATH = (
+    CONSOLIDATED_METRICS_DIR / "representation_comparison.csv"
+)
+SCENARIO_RECALL_MATRIX_PATH = (
+    CONSOLIDATED_METRICS_DIR / "scenario_recall_matrix.csv"
+)
+CONSOLIDATION_MANIFEST_PATH = (
+    CONSOLIDATED_METRICS_DIR / "consolidation_manifest.json"
+)
+
 # Relatorios de validacao
 SPLIT_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "split_validation.json"
 LEXICAL_FEATURES_VALIDATION_REPORT_PATH = DATA_REPORTS_DIR / "lexical_features_validation.json"
