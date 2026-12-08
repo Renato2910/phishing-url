@@ -41,7 +41,7 @@ python -B scripts/reproduce.py frozen --source . --output .repro/frozen-models
 ## Documentação
 
 - [Características lexicais — base do Apêndice A](docs/LEXICAL_FEATURES.md)
-- [Guia de reprodutibilidade — base do Apêndice B](docs/REPRODUCIBILITY.md)
+- [**Apêndice B – Procedimentos para reprodução dos experimentos**](docs/REPRODUCIBILITY.md)
 - [Dados, versões e hashes](docs/DATASETS.md)
 - [Metodologia](docs/METHODOLOGY.md), [resultados](docs/RESULTS.md), [auditoria de robustez](docs/ROBUSTNESS_AUDIT.md) e [auditoria final](docs/FINAL_AUDIT.md)
 

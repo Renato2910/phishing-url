@@ -1,6 +1,27 @@
-# Guia de reprodutibilidade do experimento
+# Apêndice B – Procedimentos para reprodução dos experimentos
+
+- **Trabalho** — Detecção de Phishing por URL usando Aprendizado de Máquina: Maximização de Recall, Robustez e Generalização em Dados Recentes.
+- **Autor** — Renato Parra Silva.
+- **Instituição** — Centro Universitário Filadélfia – UniFil.
+- **Ano** — 2026.
+
+Este apêndice complementa a [metodologia do artigo científico](METHODOLOGY.md) e apresenta os procedimentos para reproduzir os experimentos, desde a obtenção do código e a configuração do ambiente até a comparação com os resultados originais.
 
 Use os arquivos históricos identificados em [Dados](DATASETS.md) e mantenha o conjunto original em uma árvore de referência. O executor copia os insumos para um diretório novo, executa sem consultar o feed PhishTank nem o Hugging Face e escreve as novas saídas nesse diretório.
+
+## Obtenção do código-fonte
+
+Obtenha com o autor acesso a uma origem Git que contenha a revisão de referência. O endereço da origem pode ser uma URL autorizada ou o caminho de uma cópia local. Substitua o valor de exemplo em `$origem` antes de clonar.
+
+```powershell
+$origem = '<URL autorizada ou caminho de uma cópia local>'
+git clone "$origem" phishing-url
+Set-Location phishing-url
+git switch --detach ffc77ab7798c0507adb33b678b44f969ee47cec0
+git rev-parse HEAD
+```
+
+O comando final deve retornar `ffc77ab7798c0507adb33b678b44f969ee47cec0`, o commit de referência da reorganização e da validação técnica. A revisão pública definitiva será identificada quando a publicação for definida. Execute os comandos das próximas seções na raiz do projeto, onde estão `requirements.txt` e `scripts/`. Confira, separadamente, a disponibilidade e a integridade dos insumos históricos.
 
 ## Ambiente
 
@@ -69,3 +90,34 @@ Compare-Object (Import-Csv reports/metrics/consolidated/scenario_recall_matrix.c
 ```
 
 Os dois hashes acima devem conferir com os manifests da referência histórica. Variação de ponto flutuante, empates em métricas de ranking, serialização, finais de linha, CPU e bibliotecas nativas podem afetar a igualdade numérica ou binária. Arquivos históricos têm política de bytes em `.gitattributes` e devem ser transportados sem conversão. [Dados e hashes](DATASETS.md)
+
+## Resultados esperados
+
+Recall original em percentual, com os limiares selecionados na validação, arredondado a quatro casas decimais. [Matriz consolidada original](../reports/metrics/consolidated/scenario_recall_matrix.csv) · [Resultados](RESULTS.md)
+
+| Combinação experimental | Validação | Teste interno | Validação externa | Dados recentes |
+|---|---:|---:|---:|---:|
+| Random Forest · lexical | 95,0617 | 94,1652 | 98,1273 | 94,3811 |
+| XGBoost · lexical | 95,0617 | 93,4919 | 97,7855 | 94,1121 |
+| SVM linear · lexical | 95,0056 | 94,0305 | 97,9524 | 93,2902 |
+| Regressão logística · lexical | 95,1178 | 93,8510 | 98,2375 | 92,9714 |
+| SVM linear · TF-IDF | 95,0056 | 87,7469 | 94,3550 | 89,9427 |
+| Regressão logística · TF-IDF | 95,0056 | 84,7397 | 95,5489 | 89,3151 |
+
+Na avaliação de robustez, o **menor recall entre tipos de perturbação** é o mínimo entre os recalls calculados separadamente para os cinco tipos. O **recall de pior caso por URL** é a proporção de URLs de origem com variantes válidas para as quais todas essas variantes foram detectadas. [Auditoria de robustez](ROBUSTNESS_AUDIT.md)
+
+## Validação da reprodutibilidade
+
+- **174 testes** passaram, e as rotas `full` e `frozen` foram concluídas em uma cópia limpa do projeto, com ambiente virtual recém-instalado.
+- Os seis modelos retreinados, o vetorizador e o arquivo de limiares coincidiram por SHA-256 com os respectivos originais.
+- As classes preditas coincidiram no teste interno, na validação externa, na robustez e na avaliação em dados recentes. A matriz consolidada de recall foi numericamente idêntica.
+- As três figuras consolidadas coincidiram pixel a pixel. A conferência por SHA-256 confirmou a preservação de 210 artefatos científicos originais.
+- A maior diferença absoluta de PR-AUC foi de **1,64 × 10⁻⁹**, no Random Forest lexical na validação externa.
+
+Essas evidências correspondem à reprodução local efetivamente realizada. A igualdade binária depende do ambiente de execução, como mostram os PNGs regenerados, cujos pixels coincidiram apesar de os bytes dos arquivos diferirem. [Auditoria final](FINAL_AUDIT.md)
+
+## Limitações e disponibilidade
+
+A reprodução exata depende das cópias históricas dos insumos e da conferência dos hashes. A revisão exata do PhreshPhish permanece sem confirmação. O CSV local do LegitPhish tem o mesmo SHA-256 divulgado para o arquivo das versões 1 e 2. A avaliação em dados recentes exige o snapshot histórico do PhishTank de 24 de agosto de 2026. Uma coleta atual representa outro conjunto de dados. [Dados, versões e hashes](DATASETS.md)
+
+As permissões de redistribuição do snapshot histórico do PhishTank e dos modelos permanecem pendentes. A reprodução independente requer acesso autorizado aos insumos e verificação de integridade. Diferenças de CPU, bibliotecas nativas e serialização podem afetar os escores, as métricas de ranking e os bytes dos arquivos gerados. A validação descrita neste apêndice foi realizada localmente. Uma reprodução por terceiros precisa de verificação própria. [Auditoria final](FINAL_AUDIT.md)
