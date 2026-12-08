@@ -1,11 +1,11 @@
-pandas
-numpy
-scikit-learn
-datasets
-pyarrow
-requests
-python-dotenv
-joblib
-matplotlib
-pytest
-xgboost
+# Python 3.12.9. Versões do ambiente usado na reprodução local.
+numpy==1.26.4
+pandas==2.2.1
+scipy==1.16.0
+scikit-learn==1.7.0
+xgboost==3.4.0
+joblib==1.5.1
+matplotlib==3.10.3
+datasets==4.8.5
+pyarrow==24.0.0
+pytest==9.1.1

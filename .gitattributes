@@ -1,0 +1,7 @@
+# Preserve os bytes dos artefatos cobertos pelos manifests hist?ricos.
+/data/** -text
+/models/** -text
+/reports/data/** -text
+/reports/metrics/** -text
+/reports/predictions/** -text
+/reports/figures/** -text

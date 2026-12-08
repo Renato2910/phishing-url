@@ -1,7 +1,7 @@
 import pandas as pd
 from datasets import load_dataset
 
-from src.preprocessing import clean_standard_dataset
+from src.datasets.preprocessing import clean_standard_dataset
 
 
 def load_phreshphish(split: str = "train", limit: int | None = 10000) -> pd.DataFrame:

@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.config import PHISHTANK_RAW_DIR
-from src.preprocessing import clean_standard_dataset
+from src.datasets.preprocessing import clean_standard_dataset
 
 
 def load_phishtank(filename: str = "phishtank.csv") -> pd.DataFrame:

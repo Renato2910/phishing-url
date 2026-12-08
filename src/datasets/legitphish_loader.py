@@ -1,7 +1,7 @@
 import pandas as pd
 
 from src.config import LEGITPHISH_RAW_DIR
-from src.preprocessing import clean_standard_dataset
+from src.datasets.preprocessing import clean_standard_dataset
 
 
 def load_legitphish(filename: str = "legitphish.csv") -> pd.DataFrame:
