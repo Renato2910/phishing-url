@@ -31,8 +31,11 @@ python -B scripts/reproduce.py frozen --source . --output .repro/frozen-models
 | `src/features/` | Extração e validação lexical e TF-IDF |
 | `src/training/` | Treinamento dos seis modelos e registro dos experimentos |
 | `src/evaluation/` | Seleção de limiar, avaliações e consolidação |
-| `scripts/` | Execução isolada e scripts das figuras locais |
+| `scripts/reproduce.py` | Execução isolada do protocolo experimental |
+| `scripts/figures/` | Scripts das figuras do TCC. Novas renderizações são gravadas em `.repro/figures-tcc/`. |
 | `models/` e `reports/` | Modelos, vetorizador, métricas e demais artefatos científicos |
+| `reports/figures/consolidated/` | Figuras geradas pela consolidação experimental |
+| `reports/figures/tcc/` | Figuras históricas preparadas para o TCC, incluindo versões alternativas |
 | `tests/` e `docs/` | Verificações de regressão e documentação técnica |
 
 ## Documentação

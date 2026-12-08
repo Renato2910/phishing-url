@@ -1,6 +1,6 @@
 # Auditoria das métricas de robustez
 
-O gráfico avulso `grafico_robustez.png` rotula o eixo como “Pior recall por perturbação (%)”. As seis barras correspondem a `worst_case_url_robust_recall`. O menor recall por tipo tem outro denominador e é maior nos seis casos. Para SVM linear lexical, a distinção altera a leitura da referência de 95%: o menor recall por tipo é 95,0180% e o pior caso por URL é 94,9731%. [Script do gráfico avulso](../scripts/grafico2.py) · [Figura original](../grafico_robustez.png)
+O gráfico avulso `grafico_robustez.png` rotula o eixo como “Pior recall por perturbação (%)”. As seis barras correspondem a `worst_case_url_robust_recall`. O menor recall por tipo tem outro denominador e é maior nos seis casos. Para SVM linear lexical, a distinção altera a leitura da referência de 95%: o menor recall por tipo é 95,0180% e o pior caso por URL é 94,9731%. [Script do gráfico avulso](../scripts/figures/grafico2.py) · [Figura original](../reports/figures/tcc/grafico_robustez.png)
 
 ## Valores no limiar selecionado na validação
 
@@ -37,8 +37,8 @@ Seja `U` o conjunto de URLs de origem com variantes válidas, `Vᵢ` o conjunto 
 
 | Fonte auditada | Definição usada e achados |
 |---|---|
-| `scripts/grafico2.py` e `grafico_robustez.png` | Comentário e rótulo do eixo indicam mínimo por tipo. Os seis números embutidos e as barras usam pior caso por URL. A legenda de cores distingue as representações e está coerente com os valores. |
-| `scripts/gerar_graficos_tcc.py` e `reports/figures/figura2_recall_perturbacoes.png` | Uma série de `Rₜ` para cada combinação. Os 30 valores embutidos conferem à precisão exibida. O eixo anuncia 0,65 a 1,00 e o código limita a 0,65–1,02, com último tique em 1,00. A linha de 0,95 é referência visual. |
+| `scripts/figures/grafico2.py` e `grafico_robustez.png` | Comentário e rótulo do eixo indicam mínimo por tipo. Os seis números embutidos e as barras usam pior caso por URL. A legenda de cores distingue as representações e está coerente com os valores. |
+| `scripts/figures/gerar_graficos_tcc.py` e `reports/figures/tcc/figura2_recall_perturbacoes.png` | Uma série de `Rₜ` para cada combinação. Os 30 valores embutidos conferem à precisão exibida. O eixo anuncia 0,65 a 1,00 e o código limita a 0,65–1,02, com último tique em 1,00. A linha de 0,95 é referência visual. |
 | `src/evaluation/consolidate_experimental_results.py` e `reports/figures/consolidated/figura_2_robustez.png` | Compara `source_original_recall` com `worst_case_url_robust_recall`. A legenda da figura corresponde às colunas usadas. |
 | `reports/relatorios_finais/RELATORIO_FINAL_ROBUSTEZ.md` | A tabela por tipo usa `Rₜ`, e o resumo usa agregado, pior caso por URL, retenção e evasão. O cabeçalho “Delta” omite a ponderação pelo número de variantes. O texto “menor queda” é impreciso para os dois modelos lineares lexicais: o pior caso por URL supera o recall original em cerca de 1,26 e 0,94 ponto percentual. |
 | `reports/relatorios_finais/RELATORIO_FINAL_CONSOLIDADO.md` e `RELATORIO_ETAPA_11_AJUSTE_ROBUSTEZ.md` | As definições de pior caso por URL e evasão por URL correspondem ao código. O relatório de ajuste explicita o delta ponderado. O relatório anterior `RELATORIO_ETAPA_11_ROBUSTEZ.md` deve ser lido com esse ajuste. |
