@@ -18,9 +18,14 @@ Use Python 3.12.9 e os insumos históricos descritos no guia. Os comandos abaixo
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -B scripts/reproduce.py full --source . --output .repro/retraining
-python -B scripts/reproduce.py frozen --source . --output .repro/frozen-models
+$insumos = "<raiz do acervo hist?rico autorizado>"
+python -B scripts/reproduce.py full --source "$insumos" --output .repro/retraining
+python -B scripts/reproduce.py frozen --source "$insumos" --output .repro/frozen-models
 ```
+
+Na valida??o cient?fica original, passaram 174 testes. O conjunto p?blico tem 157 testes independentes do acervo, execut?veis com `python -m pytest -q -p no:cacheprovider tests`.
+
+O endere?o previsto para a vers?o p?blica ? [GitHub](https://github.com/Renato2910/phishing-url). A tag `v1.0.0` est? proposta para depois da aprova??o. O hist?rico cient?fico e os artefatos restritos permanecem em acervo privado.
 
 ## Estrutura
 
@@ -35,7 +40,6 @@ python -B scripts/reproduce.py frozen --source . --output .repro/frozen-models
 | `scripts/figures/` | Scripts das figuras do TCC. Novas renderizações são gravadas em `.repro/figures-tcc/`. |
 | `models/` e `reports/` | Modelos, vetorizador, métricas e demais artefatos científicos |
 | `reports/figures/consolidated/` | Figuras geradas pela consolidação experimental |
-| `reports/figures/tcc/` | Figuras históricas preparadas para o TCC, incluindo versões alternativas |
 | `tests/` e `docs/` | Verificações de regressão e documentação técnica |
 
 ## Documentação

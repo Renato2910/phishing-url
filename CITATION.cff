@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Cite o software e o trabalho acad?mico associado. A autoria do software est? proposta e aguarda confirma??o."
+title: "Detec??o de Phishing por URL ? software experimental"
+type: software
+authors:
+  - family-names: Silva
+    given-names: Renato Parra
+preferred-citation:
+  type: thesis
+  title: "Detec??o de Phishing por URL usando Aprendizado de M?quina: Maximiza??o de Recall, Robustez e Generaliza??o em Dados Recentes"
+  authors:
+    - family-names: Silva
+      given-names: Renato Parra
+  institution:
+    name: "Centro Universit?rio Filad?lfia ? UniFil"
+  thesis-type: "Trabalho de Conclus?o de Curso em Ci?ncia da Computa??o"
+  year: 2026
+  notes: "Orientador: Marcelo Yukio Yamamoto."

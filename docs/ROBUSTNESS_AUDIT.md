@@ -1,6 +1,6 @@
 # Auditoria das métricas de robustez
 
-O gráfico avulso `grafico_robustez.png` rotula o eixo como “Pior recall por perturbação (%)”. As seis barras correspondem a `worst_case_url_robust_recall`. O menor recall por tipo tem outro denominador e é maior nos seis casos. Para SVM linear lexical, a distinção altera a leitura da referência de 95%: o menor recall por tipo é 95,0180% e o pior caso por URL é 94,9731%. [Script do gráfico avulso](../scripts/figures/grafico2.py) · [Figura original](../reports/figures/tcc/grafico_robustez.png)
+O gráfico avulso `grafico_robustez.png` rotula o eixo como “Pior recall por perturbação (%)”. As seis barras correspondem a `worst_case_url_robust_recall`. O menor recall por tipo tem outro denominador e é maior nos seis casos. Para SVM linear lexical, a distinção altera a leitura da referência de 95%: o menor recall por tipo é 95,0180% e o pior caso por URL é 94,9731%. Script do gráfico avulso (acervo privado) · Figura original (acervo privado)
 
 ## Valores no limiar selecionado na validação
 
@@ -15,7 +15,7 @@ Valores em percentual, calculados do ponto `recall95_tuned`. A coluna **Mín.** 
 | Random Forest · lexical | 94,1652 | 95,5918 | 95,7361 | 95,9459 | 95,4836 | 94,4719 | 96,3196 | 94,4719 | 93,6266 | 99,6556 | 1,0486 |
 | XGBoost · lexical | 93,4919 | 95,2042 | 95,1077 | 95,5405 | 94,9818 | 94,0674 | 96,3196 | 94,0674 | 93,0880 | 99,7495 | 0,9121 |
 
-[Recall por tipo e agregado](../reports/metrics/robustness/robustness_results.csv) · [Resumo por modelo](../reports/metrics/robustness/model_robustness_summary.csv)
+Recall por tipo e agregado (acervo privado) · Resumo por modelo (acervo privado)
 
 ## Definições e origem
 

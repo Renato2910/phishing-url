@@ -13,3 +13,13 @@ __pycache__/
 !.env.example
 *.log
 *.tmp
+
+# Insumos e sa?das locais da reprodu??o
+/data/
+/models/
+/reports/data/
+/reports/predictions/
+/reports/metrics/*
+!/reports/metrics/consolidated/
+/reports/metrics/consolidated/*
+!/reports/metrics/consolidated/*.csv
