@@ -37,14 +37,14 @@ As diferenças de ranking ocorreram no Random Forest lexical nos dois pontos de 
 
 A diferença de definição na robustez é independente da reprodução. O PNG avulso usa os valores de pior caso por URL e rotula o eixo como mínimo por tipo de perturbação. As duas métricas e as legendas auditadas estão em [ROBUSTNESS_AUDIT.md](ROBUSTNESS_AUDIT.md). A decisão editorial sobre qual figura ou legenda entra no TCC permanece com o autor.
 
-## Proposta para a versão pública
+## Escopo da versão pública
 
-| Incluir na proposta pública | Manter em armazenamento separado até confirmar condições |
+| Versão pública | Acervo privado |
 |---|---|
 | Código, executor, documentação, dependências, política de bytes e testes que podem rodar sem insumos restritos. Tabelas agregadas e figuras revisadas que não revelem URLs por registro nem caminhos da máquina original. | Dumps históricos, CSVs de partições e features que carregam URLs, predições por registro, tabelas de robustez por URL, modelos e vetorizador. Manifests históricos com caminhos absolutos e relatórios de trabalho permanecem no arquivo de referência. |
 
 Os testes de integração que consomem artefatos históricos podem ser usados na cópia de pesquisa com os insumos autorizados. A revisão pública deve declarar quais verificações dependem dessa cópia. Arquivos já alcançáveis no histórico não são removidos por `.gitignore`. Antes de publicar, revise a identidade do autor no histórico, o conteúdo por registro, as regras de atribuição das bases e as permissões para dados e modelos. A revisão pública pode partir de um conjunto de arquivos exportados e revisados, com autorização específica antes de qualquer publicação.
 
-O LegitPhish local confere com o checksum publicado para as versões 1 e 2. O PhreshPhish tem uma revisão candidata no cache, mas a amostra inteira não está ligada a ela por um registro de coleta. O snapshot histórico do PhishTank foi verificado e seu uso local foi reproduzido. A distribuição desse snapshot e dos modelos, a licença do código, a autoria acadêmica completa e a inclusão de `CITATION.cff` exigem confirmação do autor. [Dados e licenças](DATASETS.md)
+O LegitPhish local confere com o checksum publicado para as versões 1 e 2. A revisão exata do PhreshPhish permanece sem confirmação. O snapshot histórico do PhishTank foi verificado e reutilizado na reprodução. A distribuição do snapshot e dos modelos permanece pendente. A autoria confirmada consta no [CITATION.cff](../CITATION.cff), e a [licença MIT](../LICENSE) aplica-se ao código-fonte. [Dados e licenças](DATASETS.md)
 
 As bases técnicas para os apêndices são [LEXICAL_FEATURES.md](LEXICAL_FEATURES.md) e [REPRODUCIBILITY.md](REPRODUCIBILITY.md). Os resultados originais seguem em `reports/`. A árvore `.repro/` contém a referência, os logs e as novas saídas, localmente. O trabalho não fez commit, push, alteração de visibilidade ou reescrita do histórico principal.

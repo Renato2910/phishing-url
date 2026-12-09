@@ -11,14 +11,14 @@ Use os arquivos históricos identificados em [Dados](DATASETS.md) e mantenha o c
 
 ## Obtenção do código-fonte
 
-Ap?s a publica??o, clone o reposit?rio no endere?o hist?rico e execute os comandos na raiz do projeto.
+Após a publicação, clone o repositório no endereço abaixo e execute os comandos na raiz do projeto.
 
 ```powershell
 git clone https://github.com/Renato2910/phishing-url.git
 Set-Location phishing-url
 ```
 
-A revis?o cient?fica original e seus hashes permanecem no acervo privado. A vers?o p?blica ter? hist?rico sanitizado. Ap?s a cria??o e divulga??o da tag proposta `v1.0.0`, use `git switch --detach v1.0.0` para selecionar essa edi??o.
+A revisão científica original e seus hashes permanecem no acervo privado. A versão pública terá histórico sanitizado. Quando a tag `v1.0.0` estiver disponível, use `git switch --detach v1.0.0` para selecionar essa edição.
 
 ## Ambiente
 
@@ -46,7 +46,7 @@ Se a política do PowerShell impedir a ativação, use `.venv\Scripts\python.exe
 | `frozen` | Os cinco arquivos em `data/processed/splits/`, as representações em `data/processed/features/`, os seis modelos e o vetorizador em `models/`, `reports/metrics/model_results.csv`, `reports/metrics/thresholds/threshold_selection.csv`, `reports/metrics/thresholds/frozen_thresholds.json` e os dois insumos temporais acima. Carregue apenas artefatos Joblib da cópia de origem confiável. |
 
 ```powershell
-$insumos = "<raiz do acervo hist?rico autorizado>"
+$insumos = "<raiz do acervo autorizado>"
 python -B scripts/reproduce.py full --source "$insumos" --output .repro/retraining
 python -B scripts/reproduce.py frozen --source "$insumos" --output .repro/frozen-models
 ```
@@ -87,7 +87,7 @@ Compare-Object (Import-Csv reports/metrics/consolidated/scenario_recall_matrix.c
   -Property Modelo,Validation,Test,External,Temporal
 ```
 
-Execute as tr?s verifica??es acima na raiz do acervo hist?rico, ajustando o caminho da sa?da reproduzida se ela estiver em outro diret?rio. Os dois hashes acima devem conferir com os manifests da referência histórica. Variação de ponto flutuante, empates em métricas de ranking, serialização, finais de linha, CPU e bibliotecas nativas podem afetar a igualdade numérica ou binária. Arquivos históricos têm política de bytes em `.gitattributes` e devem ser transportados sem conversão. [Dados e hashes](DATASETS.md)
+Execute as verificações de hash a partir da raiz do acervo histórico e ajuste o caminho da saída reproduzida, se necessário. Compare os hashes com os manifests históricos e preserve os finais de linha dos insumos. [Dados e hashes](DATASETS.md)
 
 ## Resultados esperados
 
@@ -106,7 +106,7 @@ Na avaliação de robustez, o **menor recall entre tipos de perturbação** é o
 
 ## Validação da reprodutibilidade
 
-- **174 testes** passaram na valida??o cient?fica original e **157 testes** passaram sem os artefatos hist?ricos. Na valida??o hist?rica, as rotas `full` e `frozen` foram concluídas em uma cópia limpa do projeto, com ambiente virtual recém-instalado.
+- **174 testes** passaram na validação científica original, que também concluiu as rotas `full` e `frozen` em uma cópia limpa. Os **157 testes** independentes do acervo passaram na versão pública candidata.
 - Os seis modelos retreinados, o vetorizador e o arquivo de limiares coincidiram por SHA-256 com os respectivos originais.
 - As classes preditas coincidiram no teste interno, na validação externa, na robustez e na avaliação em dados recentes. A matriz consolidada de recall foi numericamente idêntica.
 - As três figuras consolidadas coincidiram pixel a pixel. A conferência por SHA-256 confirmou a preservação de 210 artefatos científicos originais.

@@ -18,14 +18,14 @@ Use Python 3.12.9 e os insumos históricos descritos no guia. Os comandos abaixo
 py -3.12 -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-$insumos = "<raiz do acervo hist?rico autorizado>"
+$insumos = "<raiz do acervo autorizado>"
 python -B scripts/reproduce.py full --source "$insumos" --output .repro/retraining
 python -B scripts/reproduce.py frozen --source "$insumos" --output .repro/frozen-models
 ```
 
-Na valida??o cient?fica original, passaram 174 testes. O conjunto p?blico tem 157 testes independentes do acervo, execut?veis com `python -m pytest -q -p no:cacheprovider tests`.
+Na validação científica original, passaram 174 testes. O conjunto público tem 157 testes independentes do acervo, executáveis com `python -m pytest -q -p no:cacheprovider tests`.
 
-O endere?o previsto para a vers?o p?blica ? [GitHub](https://github.com/Renato2910/phishing-url). A tag `v1.0.0` est? proposta para depois da aprova??o. O hist?rico cient?fico e os artefatos restritos permanecem em acervo privado.
+A versão pública será disponibilizada no [endereço atual do GitHub](https://github.com/Renato2910/phishing-url). A tag `v1.0.0` será criada na etapa de publicação. O histórico científico original e os artefatos restritos permanecem em acervo privado.
 
 ## Estrutura
 
@@ -53,4 +53,6 @@ O endere?o previsto para a vers?o p?blica ? [GitHub](https://github.com/Renato29
 
 O protocolo avalia classificadores de pesquisa baseados em texto. O cenário de URLs recentes contém apenas phishing e sustenta inferências sobre recall e falsos negativos. O experimento de robustez cobre as perturbações sintéticas do protocolo. O uso em produção requer validação própria de operação, prevalência e impactos de falsos positivos.
 
-Para citar a implementação, use o título completo do TCC, a autoria da versão depositada e o identificador da revisão do código. Os créditos e as licenças das bases estão em [Dados](docs/DATASETS.md). A licença do código e os dados bibliográficos completos aguardam confirmação do autor.
+Renato Parra Silva é autor do software e do TCC, desenvolvido no curso de Ciência da Computação do Centro Universitário Filadélfia – UniFil em 2026, sob orientação de Marcelo Yukio Yamamoto. Cite a revisão utilizada e o trabalho acadêmico conforme o [CITATION.cff](CITATION.cff).
+
+A [licença MIT](LICENSE) aplica-se ao código-fonte do projeto. Datasets, modelos treinados, vetorizador, figuras, artigo científico e resultados têm condições próprias. [Dados e licenças das bases](docs/DATASETS.md)

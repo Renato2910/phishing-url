@@ -1,18 +1,20 @@
 cff-version: 1.2.0
-message: "Cite o software e o trabalho acad?mico associado. A autoria do software est? proposta e aguarda confirma??o."
-title: "Detec??o de Phishing por URL ? software experimental"
+message: "Cite a revisão do software utilizada e o trabalho acadêmico associado."
+title: "Detecção de Phishing por URL — software experimental"
 type: software
+repository-code: "https://github.com/Renato2910/phishing-url"
+license: MIT
 authors:
   - family-names: Silva
     given-names: Renato Parra
 preferred-citation:
   type: thesis
-  title: "Detec??o de Phishing por URL usando Aprendizado de M?quina: Maximiza??o de Recall, Robustez e Generaliza??o em Dados Recentes"
+  title: "Detecção de Phishing por URL usando Aprendizado de Máquina: Maximização de Recall, Robustez e Generalização em Dados Recentes"
   authors:
     - family-names: Silva
       given-names: Renato Parra
   institution:
-    name: "Centro Universit?rio Filad?lfia ? UniFil"
-  thesis-type: "Trabalho de Conclus?o de Curso em Ci?ncia da Computa??o"
+    name: "Centro Universitário Filadélfia – UniFil"
+  thesis-type: "Trabalho de Conclusão de Curso em Ciência da Computação"
   year: 2026
   notes: "Orientador: Marcelo Yukio Yamamoto."
